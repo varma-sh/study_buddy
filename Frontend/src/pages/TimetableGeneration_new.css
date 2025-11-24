@@ -1,0 +1,124 @@
+/* Timetable Generation Bootstrap Styles */
+.timetable-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.timetable-container::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.timetable-container::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.timetable-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(20px);
+  border-radius: 24px !important;
+  animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.timetable-icon {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.timetable-container .form-control:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 0 0.25rem rgba(118, 75, 162, 0.15);
+}
+
+.timetable-container .btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.timetable-container .btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.timetable-container .btn-primary:active {
+  transform: translateY(0);
+}
+
+.timetable-container .btn-primary:disabled {
+  background: #e9ecef;
+  color: #6c757d;
+  box-shadow: none;
+}
+
+.timetable-container .btn-light {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.timetable-container .btn-light:hover {
+  background: white !important;
+  border-color: white;
+  transform: translateX(-4px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timetable-card .card-body {
+    padding: 2rem 1.5rem !important;
+  }
+  
+  .timetable-icon i {
+    font-size: 2rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .timetable-card .card-body {
+    padding: 1.5rem 1rem !important;
+  }
+  
+  .timetable-container .btn-light {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+}
